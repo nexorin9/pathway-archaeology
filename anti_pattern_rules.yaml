@@ -1,0 +1,113 @@
+# Anti-Pattern Detection Rules Configuration
+# Clinical Pathway Deviation Archaeology Tool
+
+# Dangerous Substitution Detection
+# Detects potentially dangerous drug/treatment substitutions
+dangerous_substitution:
+  enabled: true
+  # Keywords indicating a potentially dangerous substitution
+  keywords_dangerous:
+    - 过敏
+    - 过敏史
+    - 禁忌
+    - 禁用
+    - 不能用
+    - 过敏反应
+    - 严重副作用
+    - 不良反应
+    - 拒绝
+    - 自行
+  # High-risk treatment categories
+  high_risk_keywords:
+    - 抗凝
+    - 化疗
+    - 麻醉
+    - 镇痛
+    - 抗生素
+    - 胰岛素
+    - 洋地黄
+    - 强心
+    - 免疫
+    - 靶向
+  # Minimum severity to trigger alert
+  min_severity: 3
+  # Base risk score (0-10 scale)
+  risk_score_base: 8.0
+
+# Critical Step Skip Detection
+# Detects skipping of critical treatment steps
+critical_step_skip:
+  enabled: true
+  # Steps considered critical across all pathways
+  critical_steps:
+    - 术前检查
+    - 术前评估
+    - 术前抗生素
+    - 知情同意
+    - 生命体征
+    - 急救准备
+    - 过敏史确认
+    - 术前化验
+    - 凝血功能
+    - 心电图
+    - 影像学检查
+    - 病理确诊
+    - 术前穿刺活检
+    - 前哨淋巴结活检
+    - 激素受体检测
+    - 急诊化验
+    - 术后心电监测
+  # Pathways where step skipping is particularly dangerous
+  pathways_critical:
+    - 乳腺癌手术
+    - PCI
+    - 急性阑尾炎
+    - C-section
+    - 社区获得性肺炎
+  # Minimum severity to trigger alert
+  min_severity: 3
+  # Base risk score (0-10 scale)
+  risk_score_base: 9.0
+
+# Cascade Delay Detection
+# Detects delays that cascade and cause further problems
+cascade_delay:
+  enabled: true
+  # Delay threshold in hours (used for parsing delay mentions)
+  delay_threshold_hours: 4
+  # Sequential steps per pathway - delays in early steps affect later ones
+  sequential_steps:
+    乳腺癌手术:
+      - 术前穿刺活检
+      - 影像学分期
+      - 术前评估
+      - 手术
+      - 术后引流
+      - 术后化疗评估
+    社区获得性肺炎:
+      - 影像学检查
+      - 抗生素使用
+      - 疗效评估
+      - 出院评估
+    急性阑尾炎:
+      - 急诊手术
+      - 术前抗生素
+      - 术后监测
+      - 出院评估
+    PCI:
+      - 术前双抗血小板
+      - 急诊化验
+      - 桡动脉穿刺
+      - 支架置入
+  # Minimum severity to trigger alert
+  min_severity: 2
+  # Base risk score (0-10 scale)
+  risk_score_base: 6.0
+
+# Global settings
+global:
+  # Risk score thresholds
+  high_risk_threshold: 7.0
+  critical_risk_threshold: 9.0
+  # Output formats for alerts
+  alert_format: "detailed"  # options: "summary", "detailed", "json"

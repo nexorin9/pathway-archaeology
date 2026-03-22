@@ -1,0 +1,81 @@
+{
+  "pathway_name": "经皮冠状动脉介入治疗 (PCI)",
+  "pathway_id": "PCI-001",
+  "standard_steps": [
+    {
+      "step": 1,
+      "name": "急性冠脉综合征（ACS）识别",
+      "description": "心电图（STEMI/NSTEMI）、心肌标志物、床旁快速检测",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 2,
+      "name": "危险分层与治疗决策",
+      "description": "GRACE评分、出血风险评估、PCI vs 保守治疗决策",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 3,
+      "name": "双联抗血小板治疗（DAPT）负荷",
+      "description": "阿司匹林 + P2Y12抑制剂（替格瑞洛/氯吡格雷）",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 4,
+      "name": "冠脉造影与血运重建评估",
+      "description": "桡动脉/股动脉入路、多体位造影、Syntax评分",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 5,
+      "name": "PCI血运重建",
+      "description": "球囊预扩张、支架植入、后扩张",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 6,
+      "name": "术后监测",
+      "description": "心电监护、生命体征、穿刺部位观察、抗凝监测",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 7,
+      "name": "DAPT方案与患者教育",
+      "description": "制定出院后DAPT方案、剂量、随访计划、生活方式指导",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 8,
+      "name": "心脏康复评估与转介",
+      "description": "运动康复评估、心脏超声随访安排",
+      "expected_duration_days": 7,
+      "required": true
+    }
+  ],
+  "expected_duration_days": 7,
+  "deviation_tolerance_rules": {
+    "skip": {
+      "description": "STEMI患者禁止跳过DAPT负荷直接行PCI",
+      "severity_threshold": "critical"
+    },
+    "replace": {
+      "description": "替格瑞洛替换氯吡格雷需有基因检测或高血小板反应性证据",
+      "severity_threshold": "minor"
+    },
+    "delay": {
+      "description": "STEMI进门到球囊扩张（D2B）时间不超过90分钟",
+      "severity_threshold": "critical"
+    },
+    "early": {
+      "description": "穿刺部位止血后早期活动，但需满足制动时间要求",
+      "severity_threshold": "minor"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "pathway_name": "急性阑尾炎 (Acute Appendicitis)",
+  "pathway_id": "AA-001",
+  "standard_steps": [
+    {
+      "step": 1,
+      "name": "临床评估",
+      "description": "病史采集（转移性右下腹痛、恶心、呕吐）、体格检查（麦氏点压痛）",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 2,
+      "name": "影像学检查",
+      "description": "腹部超声（首选）或CT检查，明确诊断",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 3,
+      "name": "实验室检查",
+      "description": "血常规（WBC、中性粒细胞比例）、CRP",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 4,
+      "name": "术前准备",
+      "description": "禁食水、备皮、术前谈话、签署知情同意",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 5,
+      "name": "阑尾切除术",
+      "description": "腹腔镜或开腹阑尾切除术",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 6,
+      "name": "术后抗感染治疗",
+      "description": "围手术期抗生素（单剂量或24小时）",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 7,
+      "name": "术后监测与早期下床活动",
+      "description": "监测生命体征、引流管管理、早期活动",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 8,
+      "name": "进食恢复与出院评估",
+      "description": "肛门排气后进食流质，评估出院标准",
+      "expected_duration_days": 2,
+      "required": true
+    },
+    {
+      "step": 9,
+      "name": "出院随访",
+      "description": "切口护理、异常情况随诊、病理结果解读",
+      "expected_duration_days": 7,
+      "required": true
+    }
+  ],
+  "expected_duration_days": 7,
+  "deviation_tolerance_rules": {
+    "skip": {
+      "description": "禁止跳过术前影像学检查（step 2）直接手术",
+      "severity_threshold": "major"
+    },
+    "replace": {
+      "description": "腹腔镜转开腹需有术中指征",
+      "severity_threshold": "minor"
+    },
+    "delay": {
+      "description": "确诊后手术延迟不超过6小时（复杂性阑尾炎可延长）",
+      "severity_threshold": "minor"
+    },
+    "early": {
+      "description": "不允许提前拔出引流管",
+      "severity_threshold": "minor"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Test & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Type checking
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Build & distribution
+dist/
+build/
+*.egg-info/
+*.whl
+
+# Runtime artifacts (these are mounted as volumes)
+output/
+cache/
+
+# Local test data (use mounted data/ instead)
+# data/ is intentionally kept in the image as sample data
+
+# Documentation
+*.md
+!requirements.txt
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml

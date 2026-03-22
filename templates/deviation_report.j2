@@ -1,0 +1,156 @@
+# 临床路径偏离考古学分析报告
+
+**生成时间**: {{ timestamp }}
+**数据来源**: {{ data_source }}
+**分析模型**: {{ model }}
+**报告版本**: {{ report_version }}
+
+---
+
+## 一、偏离摘要 (Deviation Summary)
+
+### 整体统计
+
+| 指标 | 数值 |
+|------|------|
+| 总偏离记录数 | {{ total_deviations }} |
+| 涉及路径数 | {{ pathway_count }} |
+| 偏离类型分布 | {{ deviation_type_distribution }} |
+| 平均严重程度 | {{ avg_severity }} |
+| 聚类数量 | {{ cluster_count }} |
+
+### 偏离类型说明
+
+- **跳过 (Skip)**: 跳过了临床路径中的某个标准步骤
+- **替换 (Replace)**: 用其他治疗/检查替代了标准步骤
+- **延迟 (Delay)**: 步骤执行晚于预期时间
+- **提前 (Early)**: 步骤执行早于预期或提前终止
+
+### 路径偏离率排名
+
+{{ pathway_deviation_rates_table }}
+
+---
+
+## 二、聚类分析洞察 (Cluster Insights)
+
+{% for cluster in clusters %}
+### 聚类 #{{ loop.index }}: {{ cluster.name }}
+
+**聚类规模**: {{ cluster.size }} 条记录 ({{ cluster.percentage }}%)
+
+**特征描述**:
+- 主要偏离类型: {{ cluster.dominant_deviation_type }}
+- 主要涉及路径: {{ cluster.dominant_pathway }}
+- 平均严重程度: {{ cluster.avg_severity }}
+- 偏离步骤分布: {{ cluster.step_distribution }}
+
+**LLM 洞察** (置信度: {{ cluster.confidence_score }}/10):
+
+> {{ cluster.clinical_insight }}
+
+** pathway 知识缺口分析**:
+
+{{ cluster.pathway_gap_description }}
+
+**对标准路径的修改建议**:
+
+{{ cluster.recommendation_for_pathway_update }}
+
+---
+{% endfor %}
+
+---
+
+## 三、临床意义 (Clinical Implications)
+
+### 高风险偏离模式
+
+{{ high_risk_patterns }}
+
+### 知识缺口发现
+
+{{ knowledge_gap_findings }}
+
+### 系统性改进建议
+
+{{ systemic_recommendations }}
+
+---
+
+## 四、具体建议 (Recommendations)
+
+### 即时行动项
+
+{% for action in immediate_actions %}
+{{ loop.index }}. **{{ action.title }}**: {{ action.description }}
+   - 优先级: {{ action.priority }}
+   - 预计影响: {{ action.impact }}
+{% endfor %}
+
+### 中期改进项
+
+{% for improvement in medium_term_improvements %}
+{{ loop.index }}. **{{ improvement.title }}**: {{ improvement.description }}
+   - 建议时间框架: {{ improvement.timeframe }}
+   - 负责部门: {{ improvement.department }}
+{% endfor %}
+
+### 长期战略项
+
+{% for strategic in long_term_strategic %}
+{{ loop.index }}. **{{ strategic.title }}**: {{ strategic.description }}
+   - 预期成果: {{ strategic.expected_outcome }}
+   - 资源需求: {{ strategic.resource_requirements }}
+{% endfor %}
+
+---
+
+## 五、探索性分析
+
+### 路径偏离率排名
+
+{{ exploratory_pathway_rates }}
+
+### 月度偏离趋势
+
+{{ exploratory_temporal }}
+
+{% if temporal_chart_path %}
+![Temporal Trends]({{ temporal_chart_path }})
+{% endif %}
+
+{% if severity_heatmap_path %}
+### 严重程度热力图
+
+![Severity Heatmap]({{ severity_heatmap_path }})
+{% endif %}
+
+### 离群患者分析
+
+{{ exploratory_outliers }}
+
+---
+
+## 六、附录
+
+### 分析参数
+
+| 参数 | 值 |
+|------|----|
+| 聚类算法 | {{ clustering_algorithm }} |
+| DBSCAN eps | {{ dbscan_eps }} |
+| DBSCAN min_samples | {{ dbscan_min_samples }} |
+| LLM 模型 | {{ llm_model }} |
+| LLM Temperature | {{ llm_temperature }} |
+
+### 数据质量声明
+
+- 数据完整性: {{ data_completeness }}%
+- 缺失值处理: {{ missing_value_handling }}
+- 异常值处理: {{ outlier_handling }}
+
+---
+
+*本报告由 Clinical Pathway Deviation Archaeology 工具自动生成*
+*报告内容仅供临床参考，具体诊疗决策应结合实际情况和专业判断*

@@ -1,0 +1,96 @@
+{# LLM Prompt Templates for Cluster Analysis #}
+{% macro cluster_analysis_prompt(cluster_id, size, deviation_type_dist, severity_dist, pathway_breakdown, dominant_type, dominant_severity, reason_samples) %}
+{% if language == 'zh' %}
+你是一位临床路径分析专家。请分析以下偏离Cluster的临床特征，并提供洞见。
+
+## Cluster 统计信息
+- Cluster ID: {{ cluster_id }}
+- 样本数量: {{ size }}
+- 偏离类型分布: {{ deviation_type_dist }}
+- 严重程度分布: {{ severity_dist }}
+- 涉及 pathway: {{ pathway_breakdown }}
+- 主要偏离类型: {{ dominant_type }}
+- 主要严重程度: {{ dominant_severity }}
+
+## 偏离原因文本示例（随机5条）:
+{{ reason_samples }}
+
+请提供以下洞见（JSON格式）：
+{
+    "cluster_name": "给这个cluster起一个描述性名称",
+    "clinical_insight": "描述这个cluster代表的临床情境",
+    "pathway_gap_description": "分析标准临床路径可能存在的知识缺口",
+    "recommendation_for_pathway_update": "对路径更新的具体建议",
+    "confidence_score": 0.0-1.0之间的置信度评分
+}
+{% else %}
+You are a clinical pathway analysis expert. Analyze the following deviation cluster and provide insights.
+
+## Cluster Statistics
+- Cluster ID: {{ cluster_id }}
+- Sample Size: {{ size }}
+- Deviation Type Distribution: {{ deviation_type_dist }}
+- Severity Distribution: {{ severity_dist }}
+- Pathways Involved: {{ pathway_breakdown }}
+- Dominant Deviation Type: {{ dominant_type }}
+- Dominant Severity: {{ dominant_severity }}
+
+## Sample Deviation Reasons (5 random examples):
+{{ reason_samples }}
+
+Provide the following insights in JSON format:
+{
+    "cluster_name": "A descriptive name for this cluster",
+    "clinical_insight": "Describe the clinical situation this cluster represents",
+    "pathway_gap_description": "Analyze potential knowledge gaps in the standard clinical pathway",
+    "recommendation_for_pathway_update": "Specific recommendations for pathway update",
+    "confidence_score": A confidence score between 0.0 and 1.0
+}
+{% endif %}
+{% endmacro %}
+
+{% macro batch_summary_prompt(insights) %}
+{% if language == 'zh' %}
+## 汇总分析
+
+基于以下 {{ insights|length }} 个Cluster的分析结果，请提供一个整体洞见：
+
+{% for insight in insights %}
+### Cluster {{ insight.cluster_id }}: {{ insight.cluster_name }}
+- 临床洞见: {{ insight.clinical_insight }}
+- 路径缺口: {{ insight.pathway_gap_description }}
+- 更新建议: {{ insight.recommendation_for_pathway_update }}
+- 置信度: {{ insight.confidence_score }}
+
+{% endfor %}
+
+请提供一个跨Cluster的综合洞见（JSON格式）：
+{
+    "overall_theme": "跨Cluster的总体主题",
+    "key_findings": ["关键发现1", "关键发现2"],
+    "priority_gaps": ["需要优先解决的路径缺口1", "需要优先解决的路径缺口2"],
+    "strategic_recommendations": "战略性建议"
+}
+{% else %}
+## Summary Analysis
+
+Based on the analysis of {{ insights|length }} clusters, please provide an overall insight:
+
+{% for insight in insights %}
+### Cluster {{ insight.cluster_id }}: {{ insight.cluster_name }}
+- Clinical Insight: {{ insight.clinical_insight }}
+- Pathway Gap: {{ insight.pathway_gap_description }}
+- Update Recommendation: {{ insight.recommendation_for_pathway_update }}
+- Confidence: {{ insight.confidence_score }}
+
+{% endfor %}
+
+Provide a cross-cluster summary insight (JSON format):
+{
+    "overall_theme": "Overall theme across clusters",
+    "key_findings": ["Key finding 1", "Key finding 2"],
+    "priority_gaps": ["Priority gap 1", "Priority gap 2"],
+    "strategic_recommendations": "Strategic recommendations"
+}
+{% endif %}
+{% endmacro %}

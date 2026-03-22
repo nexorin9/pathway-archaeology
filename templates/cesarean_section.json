@@ -1,0 +1,109 @@
+{
+  "pathway_name": "剖宫产术 (Cesarean Section)",
+  "pathway_id": "CS-001",
+  "standard_steps": [
+    {
+      "step": 1,
+      "name": "剖宫产指征评估",
+      "description": "指征确认（胎位异常、胎儿窘迫、产道异常、妊娠并发症等）",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 2,
+      "name": "术前评估与准备",
+      "description": "病史采集、产科检查、备血、麻醉评估（腰麻/硬膜外/全麻）",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 3,
+      "name": "术前谈话与知情同意",
+      "description": "手术风险、麻醉方式、术后镇痛、输血可能、新生儿处理",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 4,
+      "name": "术前准备",
+      "description": "禁食水（6-8小时）、备皮、留置导尿、建立静脉通路",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 5,
+      "name": "剖宫产手术",
+      "description": "子宫下段横切口、胎儿娩出、胎盘剥离、子宫缝合",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 6,
+      "name": "新生儿处理",
+      "description": "呼吸道清理、APGAR评分、必要时复苏、母亲皮肤接触",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 7,
+      "name": "术后监测",
+      "description": "生命体征、宫缩情况、阴道出血、切口观察",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 8,
+      "name": "术后抗感染治疗",
+      "description": "预防性抗生素（头孢唑林或根据当地耐药情况调整）",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 9,
+      "name": "术后镇痛与管理",
+      "description": "PCA泵或口服镇痛、促宫缩治疗",
+      "expected_duration_days": 2,
+      "required": true
+    },
+    {
+      "step": 10,
+      "name": "早期活动与进食",
+      "description": "术后6小时翻身、24小时拔除导尿管、早期下床活动",
+      "expected_duration_days": 2,
+      "required": true
+    },
+    {
+      "step": 11,
+      "name": "出院评估",
+      "description": "切口愈合、子宫复旧、新生儿健康、出院指导",
+      "expected_duration_days": 4,
+      "required": true
+    },
+    {
+      "step": 12,
+      "name": "产后随访计划",
+      "description": "产后42天复查、避孕指导、异常情况随诊",
+      "expected_duration_days": 42,
+      "required": true
+    }
+  ],
+  "expected_duration_days": 4,
+  "deviation_tolerance_rules": {
+    "skip": {
+      "description": "禁止跳过术前抗生素预防",
+      "severity_threshold": "major"
+    },
+    "replace": {
+      "description": "麻醉方式变更需重新评估指征",
+      "severity_threshold": "minor"
+    },
+    "delay": {
+      "description": "急诊剖宫产从决定到手术不超过30分钟",
+      "severity_threshold": "major"
+    },
+    "early": {
+      "description": "导尿管拔除不应早于术后24小时",
+      "severity_threshold": "minor"
+    }
+  }
+}

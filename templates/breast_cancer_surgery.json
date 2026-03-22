@@ -1,0 +1,81 @@
+{
+  "pathway_name": "乳腺癌手术 (Breast Cancer Surgery)",
+  "pathway_id": "BCS-001",
+  "standard_steps": [
+    {
+      "step": 1,
+      "name": "术前诊断与分期",
+      "description": "乳腺影像学（钼靶、MRI）、病理活检（空心针穿刺）、免疫组化、腋窝淋巴结评估",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 2,
+      "name": "多学科讨论（MDT）",
+      "description": "制定手术方案（保乳 vs 全切）、新辅助治疗评估",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 3,
+      "name": "术前准备",
+      "description": "麻醉评估、禁食水、术前标记",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 4,
+      "name": "乳腺癌根治术/保乳手术",
+      "description": "根据方案行乳房切除或保乳手术，前哨淋巴结活检或腋窝清扫",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 5,
+      "name": "术后病理评估",
+      "description": "手术标本病理检查、切缘评估、免疫组化补充",
+      "expected_duration_days": 5,
+      "required": true
+    },
+    {
+      "step": 6,
+      "name": "术后恢复与引流管理",
+      "description": "监测引流量、预防性抗生素、伤口护理",
+      "expected_duration_days": 3,
+      "required": true
+    },
+    {
+      "step": 7,
+      "name": "辅助治疗评估与转介",
+      "description": "根据病理结果转介肿瘤内科制定化疗/内分泌治疗方案",
+      "expected_duration_days": 14,
+      "required": true
+    },
+    {
+      "step": 8,
+      "name": "随访计划制定",
+      "description": "定期复查计划、自我检查指导、康复支持",
+      "expected_duration_days": 14,
+      "required": true
+    }
+  ],
+  "expected_duration_days": 14,
+  "deviation_tolerance_rules": {
+    "skip": {
+      "description": "禁止跳过MDT讨论（step 2）直接手术",
+      "severity_threshold": "critical"
+    },
+    "replace": {
+      "description": "保乳术式变更需患者知情同意和重新评估",
+      "severity_threshold": "major"
+    },
+    "delay": {
+      "description": "术后辅助治疗启动延迟不超过30天",
+      "severity_threshold": "minor"
+    },
+    "early": {
+      "description": "引流管拔除需满足引流量标准，不允许提前拔除",
+      "severity_threshold": "minor"
+    }
+  }
+}

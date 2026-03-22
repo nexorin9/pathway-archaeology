@@ -1,0 +1,81 @@
+{
+  "pathway_name": "社区获得性肺炎 (Community-Acquired Pneumonia, CAP)",
+  "pathway_id": "CAP-001",
+  "standard_steps": [
+    {
+      "step": 1,
+      "name": "初步评估与诊断",
+      "description": "症状评估（咳嗽、发热、呼吸困难）、体格检查、胸部X线检查",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 2,
+      "name": "实验室检查",
+      "description": "血常规、C反应蛋白、降钙素原、血培养、痰培养",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 3,
+      "name": "严重程度评估（PSI/CURB-65评分）",
+      "description": "评估患者住院或门诊治疗需求",
+      "expected_duration_days": 0,
+      "required": true
+    },
+    {
+      "step": 4,
+      "name": "抗感染治疗启动",
+      "description": "根据本地病原谱和耐药情况选择经验性抗生素",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 5,
+      "name": "支持治疗",
+      "description": "补液、氧疗、解热镇痛",
+      "expected_duration_days": 1,
+      "required": true
+    },
+    {
+      "step": 6,
+      "name": "48-72小时疗效评估",
+      "description": "体温曲线、临床症状改善、实验室指标复查",
+      "expected_duration_days": 3,
+      "required": true
+    },
+    {
+      "step": 7,
+      "name": "口服抗生素序贯治疗",
+      "description": "静脉转口服，疗程总长5-7天（特殊病原体7-14天）",
+      "expected_duration_days": 5,
+      "required": true
+    },
+    {
+      "step": 8,
+      "name": "出院评估与随访计划",
+      "description": "出院标准确认、随访安排、健康教育",
+      "expected_duration_days": 7,
+      "required": true
+    }
+  ],
+  "expected_duration_days": 7,
+  "deviation_tolerance_rules": {
+    "skip": {
+      "description": "禁止跳过抗感染治疗（step 4）",
+      "severity_threshold": "critical"
+    },
+    "replace": {
+      "description": "抗生素替换需有药敏结果或临床理由",
+      "severity_threshold": "major"
+    },
+    "delay": {
+      "description": "抗感染治疗延迟不超过24小时",
+      "severity_threshold": "major"
+    },
+    "early": {
+      "description": "不允许提前停止抗生素治疗（至少完成5天疗程）",
+      "severity_threshold": "major"
+    }
+  }
+}
